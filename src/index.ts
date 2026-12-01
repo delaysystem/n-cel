@@ -348,6 +348,9 @@ export function batchEvaluateCel(
 			rules: resolvedRules,
 		}),
 	);
+	if (payloadBytes.byteLength > 65_536) {
+		throw new Error("CEL request exceeds maximum allowed size");
+	}
 
 	const inputPtr = wasm.cel_alloc(payloadBytes.byteLength);
 	if (!inputPtr) {
